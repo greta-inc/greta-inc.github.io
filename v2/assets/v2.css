@@ -83,6 +83,9 @@ body[data-dv="c"]:not(#_) #sc_cta .cta{margin-top:56px}
 body[data-dv="c"]:not(#_) .v2faq>h2.hx{margin-bottom:28px}
 body[data-dv="c"]:not(#_) #sc_f_head .hero p a.tlink{text-decoration:underline;text-underline-offset:3px;color:inherit}
 body[data-dv="c"]:not(#_) .v2faq .faqgroup+.faqgroup{margin-top:44px}
+/* 11/30 회사 소개 숫자 띠 3칸 */
+body[data-dv="c"]:not(#_) #sc_stats_c .stc-grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){ body[data-dv="c"]:not(#_) #sc_stats_c .stc-grid.g3{grid-template-columns:1fr} }
 /* 시안 표시 */
 .v2badge{position:fixed;left:16px;bottom:16px;z-index:140;background:#171721;color:#fff;font:600 12.5px/1 var(--body,sans-serif);padding:8px 12px;border-radius:999px;opacity:.85}
 body[data-mode="dark"] .v2badge{background:#EEF0FB;color:#171721}
