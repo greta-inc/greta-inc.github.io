@@ -88,6 +88,8 @@ body[data-dv="c"]:not(#_) .v2faq .faqgroup+.faqgroup{margin-top:44px}
 body[data-dv="c"]:not(#_) #sc_c_msg,body[data-dv="c"][data-mode="dark"]:not(#_) #sc_c_msg{background-image:none}
 body[data-dv="c"]:not(#_) #sc_c_msg .sec.ceo-msg{padding-top:clamp(64px,8vw,120px);padding-bottom:clamp(64px,8vw,120px)}
 body[data-dv="c"]:not(#_) #sc_c_msg .ceo-msg>h2.hx{font-size:clamp(32px,4.4vw,60px);line-height:1.08;margin-bottom:22px}
+/* 11/30 47차: 회사 소개 탭 '함께해 온 기관'이 길어져 390px에서 '회사 정보' 탭이 46px 밀려남 → 좁은 화면에서 탭 사이 간격·자간만 줄임(글자 크기 15px 유지) */
+@media (max-width:430px){ body[data-dv="c"]:not(#_) .v2tabs{gap:12px} body[data-dv="c"]:not(#_) .v2tabs .v2t{letter-spacing:-0.02em} }
 /* 11/30 회사 소개 첫 화면 오른쪽: ELDO 섹터 분포 대신 '사업 분야' 창(사용자가 A안 선택) */
 body[data-dv="c"]:not(#_) .w-biz .ab-g{display:grid;grid-template-columns:1fr 1fr;gap:12px;border:0;padding:0}
 body[data-dv="c"]:not(#_) .w-biz .ab-c{border:1px solid var(--rule);border-radius:16px;padding:16px 16px 14px;background:var(--card);display:flex;flex-direction:column;gap:6px;min-height:150px}
