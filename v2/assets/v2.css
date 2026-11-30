@@ -83,9 +83,11 @@ body[data-dv="c"]:not(#_) #sc_cta .cta{margin-top:56px}
 body[data-dv="c"]:not(#_) .v2faq>h2.hx{margin-bottom:28px}
 body[data-dv="c"]:not(#_) #sc_f_head .hero p a.tlink{text-decoration:underline;text-underline-offset:3px;color:inherit}
 body[data-dv="c"]:not(#_) .v2faq .faqgroup+.faqgroup{margin-top:44px}
-/* 11/30 회사 소개 숫자 띠 3칸 */
-body[data-dv="c"]:not(#_) #sc_stats_c .stc-grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media (max-width:760px){ body[data-dv="c"]:not(#_) #sc_stats_c .stc-grid.g3{grid-template-columns:1fr} }
+/* 11/30 회사 소개 CEO 인사 탭: 예전 독립 페이지 첫 화면 모양(곡선 바탕·큰 위 여백·58px 제목·아래 200px)을 다른 탭 섹션과 같게
+   (h3로 적으면 hshift_css가 h2:not(.hx).hx로 바꾼다) */
+body[data-dv="c"]:not(#_) #sc_c_msg,body[data-dv="c"][data-mode="dark"]:not(#_) #sc_c_msg{background-image:none}
+body[data-dv="c"]:not(#_) #sc_c_msg .sec.ceo-msg{padding-top:clamp(64px,8vw,120px);padding-bottom:clamp(64px,8vw,120px)}
+body[data-dv="c"]:not(#_) #sc_c_msg .ceo-msg>h2.hx{font-size:clamp(32px,4.4vw,60px);line-height:1.08;margin-bottom:22px}
 /* 시안 표시 */
 .v2badge{position:fixed;left:16px;bottom:16px;z-index:140;background:#171721;color:#fff;font:600 12.5px/1 var(--body,sans-serif);padding:8px 12px;border-radius:999px;opacity:.85}
 body[data-mode="dark"] .v2badge{background:#EEF0FB;color:#171721}
