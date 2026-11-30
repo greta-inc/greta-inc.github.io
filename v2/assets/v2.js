@@ -1,4 +1,4 @@
-// 개편 시안 v2: 페이지 안 탭 · 언어 버튼(한 → EN → 日, 시안에서는 메뉴만) · 휴대폰 메뉴
+// 개편 시안 v2: 페이지 안 탭 · 언어 버튼(KO → EN → JP, 첫 방문은 기기 언어, 시안에서는 메뉴만) · 휴대폰 메뉴
 (function(){
   function show(k, push){
     var p = document.querySelector('.v2panel[data-panel="'+k+'"]'); if(!p) return false;
@@ -16,18 +16,32 @@
   function fromHash(){ var k = location.hash.slice(1); if(k) show(k, false); }
   fromHash(); window.addEventListener('hashchange', fromHash);
   // 언어: 버튼 하나로 한국어 → English → 日本語 → 한국어
-  var L = ['ko','en','ja'], LB = {ko:'한', en:'EN', ja:'日'}, NEXT = {ko:'영어로 보기', en:'日本語で表示', ja:'한국어로 보기'};
-  var MSG = {en:'영어판은 준비 중입니다. 시안에서는 메뉴만 영어로 바뀝니다.', ja:'일본어판은 준비 중입니다. 시안에서는 메뉴만 일본어로 바뀝니다.'};
+  // 11/30 사용자: 버튼 글자는 어느 나라 사람이든 언어 버튼임을 알 수 있게 KO · EN · JP
+  var L = ['ko','en','ja'], LB = {ko:'KO', en:'EN', ja:'JP'};
+  var MSG = {en:'The English version is in preparation. · 영어판 준비 중(시안에서는 메뉴만 바뀝니다)', ja:'日本語版は準備中です。 · 일본어판 준비 중(시안에서는 메뉴만 바뀝니다)'};
   var tt;
   function toast(s){ var t=document.getElementById('mtoast');
     if(!t){ t=document.createElement('div'); t.id='mtoast'; t.className='mtoast'; t.setAttribute('role','status'); t.setAttribute('aria-live','polite'); document.body.appendChild(t); }
     t.textContent=s; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(function(){ t.classList.remove('on'); },3200); }
+  function setLang(lg){
+    document.querySelectorAll('.lgc').forEach(function(b){ b.setAttribute('data-cur', lg); b.textContent = LB[lg]; b.setAttribute('aria-label', 'Language · 언어 · 言語: '+LB[lg]); });
+    document.querySelectorAll('[data-'+lg+']').forEach(function(a){ a.textContent = a.getAttribute('data-'+lg); });
+    document.documentElement.lang = lg;
+  }
+  // 11/30 사용자: 처음 들어오면 기기(브라우저) 언어가 한국어면 한국어, 일본어면 일본어, 그 밖은 영어.
+  // 방문자가 버튼으로 고른 언어는 기억해 두고 다음부터 그것을 쓴다(localStorage greta-lang).
+  function detect(){
+    var saved = null; try{ saved = localStorage.getItem('greta-lang'); }catch(e){}
+    if(L.indexOf(saved) >= 0) return saved;
+    var ls = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    var p = String(ls[0] || '').toLowerCase();
+    return p.indexOf('ko') === 0 ? 'ko' : p.indexOf('ja') === 0 ? 'ja' : 'en';
+  }
+  var first = detect(); if(first !== 'ko') setLang(first);
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('.lgc'); if(!b) return;
     var cur = b.getAttribute('data-cur')||'ko', nx = L[(L.indexOf(cur)+1)%3];
-    b.setAttribute('data-cur', nx); b.textContent = LB[nx]; b.setAttribute('aria-label', NEXT[nx]);
-    document.querySelectorAll('[data-'+nx+']').forEach(function(a){ a.textContent = a.getAttribute('data-'+nx); });
-    document.documentElement.lang = nx==='ja' ? 'ja' : nx;
+    setLang(nx); try{ localStorage.setItem('greta-lang', nx); }catch(e){}
     if(MSG[nx]) toast(MSG[nx]);
   });
   // 휴대폰·좁은 화면: 메뉴 버튼으로 펼치기
