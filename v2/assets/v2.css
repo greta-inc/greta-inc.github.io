@@ -137,6 +137,14 @@ body[data-dv="c"][data-mode="dark"]:not(#_) .w-biz .ab-gauge s{background:linear
 body[data-dv="c"][data-mode="dark"]:not(#_) .w-biz .ab-c i{color:#A9AAFF}
 @media (max-width:420px){ body[data-dv="c"]:not(#_) .w-biz .ab-g{gap:8px} body[data-dv="c"]:not(#_) .w-biz .ab-c{padding:12px 12px 10px;min-height:0}
  body[data-dv="c"]:not(#_) .w-biz .ab-c b{font-size:16px} body[data-dv="c"]:not(#_) .w-biz .ab-c p{font-size:13px} }
+/* 11/30 사용자: ELDO 분류 체계만 바탕이 어둡다 — 예전 스크롤형에서 '페이지마다 진남색 섹션 하나'로 넣은 것(ELDO 분류 체계·Synthegra 생성 엔진·데이터 분석 서비스).
+   탭 구조에서는 그 탭만 갑자기 어두워 보여 v2에서는 다른 탭과 같은 바탕으로 되돌린다(색 변수를 부모 값으로) */
+body[data-dv="c"]:not(#_) #sc_s_engine,body[data-dv="c"]:not(#_) #sc_e_engine,body[data-dv="c"]:not(#_) #sc_dt_who,
+body[data-dv="c"][data-mode="dark"]:not(#_) #sc_s_engine,body[data-dv="c"][data-mode="dark"]:not(#_) #sc_e_engine,body[data-dv="c"][data-mode="dark"]:not(#_) #sc_dt_who{
+ --paper:inherit;--paper2:inherit;--paper3:inherit;--sink:inherit;--sink2:inherit;--smut:inherit;--faint:inherit;--rule:inherit;--rule2:inherit;--dash:inherit;--card:inherit;--card2:inherit;--indigo:inherit;--violet:inherit;background:transparent;color:inherit}
+body[data-dv="c"]:not(#_) #sc_s_engine .sec h1,body[data-dv="c"]:not(#_) #sc_e_engine .sec h1,body[data-dv="c"]:not(#_) #sc_dt_who .sec h1,
+body[data-dv="c"]:not(#_) #sc_s_engine .sec h2.hx,body[data-dv="c"]:not(#_) #sc_e_engine .sec h2.hx,body[data-dv="c"]:not(#_) #sc_dt_who .sec h2.hx{color:var(--sink)}
+body[data-dv="c"]:not(#_) .v2panel:has(> .band:last-child:is(#sc_s_engine,#sc_e_engine,#sc_dt_who)){padding-bottom:0}
 /* 11/30 탭을 바꿀 때 브라우저가 패널 안 요소를 기준으로 스크롤을 옮기지 않게 */
 body[data-dv="c"]:not(#_) .v2panel,body[data-dv="c"]:not(#_) .v2tabband{overflow-anchor:none}
 /* 시안 표시 */
@@ -231,7 +239,7 @@ body[data-dv="c"]:not(#_) .vr2 .vr-next .vr-go{padding:10px 16px;border-radius:9
 body[data-dv="c"]:not(#_) .vr2 .vr-next .vr-go b{font-family:var(--latin);color:#3E3BD6;margin:0 2px}
 body[data-dv="c"]:not(#_) .vr2 .vr-next .vr-go:hover{background:#171721;color:#fff}
 body[data-dv="c"]:not(#_) .vr2 .vr-go:focus-visible{outline:2px solid #3E3BD6;outline-offset:2px}
-body[data-dv="c"][data-mode="dark"]:not(#_) .vr2 .vr-flow span,body[data-dv="c"][data-mode="dark"]:not(#_) .vr2 .vr-cards .vr-go{background:#2C2C3A;color:#EDEDF3;border-color:rgba(144,145,255,.35)}
+body[data-dv="c"][data-mode="dark"]:not(#_) .vr2 .vr-flow span,body[data-dv="c"][data-mode="dark"]:not(#_) .vr2 .vr-cards .vr-go{background:#363747;color:#EDEDF3;border-color:rgba(144,145,255,.35)}
 body[data-dv="c"][data-mode="dark"]:not(#_) .vr2 .vr-cards .vr-go span{color:#EDEDF3}
 body[data-dv="c"][data-mode="dark"]:not(#_) .vr2 .vr-cards .vr-go em,body[data-dv="c"][data-mode="dark"]:not(#_) .vr2 .vr-ov-h{color:#A9AAB9}
 body[data-dv="c"][data-mode="dark"]:not(#_) .vr2 .vr-axes span{background:rgba(144,145,255,.12);color:#EDEDF3}
