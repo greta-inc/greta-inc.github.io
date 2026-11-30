@@ -88,6 +88,28 @@ body[data-dv="c"]:not(#_) .v2faq .faqgroup+.faqgroup{margin-top:44px}
 body[data-dv="c"]:not(#_) #sc_c_msg,body[data-dv="c"][data-mode="dark"]:not(#_) #sc_c_msg{background-image:none}
 body[data-dv="c"]:not(#_) #sc_c_msg .sec.ceo-msg{padding-top:clamp(64px,8vw,120px);padding-bottom:clamp(64px,8vw,120px)}
 body[data-dv="c"]:not(#_) #sc_c_msg .ceo-msg>h2.hx{font-size:clamp(32px,4.4vw,60px);line-height:1.08;margin-bottom:22px}
+/* 11/30 회사 소개 첫 화면 오른쪽: ELDO 섹터 분포 대신 '사업 분야' 창(사용자가 A안 선택) */
+body[data-dv="c"]:not(#_) .w-biz .ab-g{display:grid;grid-template-columns:1fr 1fr;gap:12px;border:0;padding:0}
+body[data-dv="c"]:not(#_) .w-biz .ab-c{border:1px solid var(--rule);border-radius:16px;padding:16px 16px 14px;background:var(--card);display:flex;flex-direction:column;gap:6px;min-height:150px}
+body[data-dv="c"]:not(#_) .w-biz .ab-c b{font:700 19px/1.2 'Space Grotesk',var(--body);letter-spacing:-.01em;color:var(--sink)}
+body[data-dv="c"]:not(#_) .w-biz .ab-c i{font-style:normal;font-size:13px;font-weight:600;color:var(--indigo)}
+body[data-dv="c"]:not(#_) .w-biz .ab-c p{margin:0;font-size:13.5px;line-height:1.5;color:var(--sink2,#4A4B5A)}
+body[data-dv="c"]:not(#_) .w-biz .ab-v{margin-top:auto;height:34px;display:flex;align-items:flex-end;gap:4px}
+body[data-dv="c"]:not(#_) .w-biz .ab-v span{flex:1;border-radius:3px 3px 0 0}
+body[data-dv="c"]:not(#_) .w-biz .ab-gauge{display:flex;align-items:center;gap:8px;margin-top:auto;font:700 15px 'Space Grotesk',var(--body);color:var(--indigo)}
+body[data-dv="c"]:not(#_) .w-biz .ab-gauge s{flex:1;height:8px;border-radius:9px;background:linear-gradient(90deg,#3E3BD6 96%,#E4E3EE 0)}
+body[data-dv="c"]:not(#_) .w-biz .ab-p{margin-top:auto;display:flex;gap:5px;flex-wrap:wrap}
+body[data-dv="c"]:not(#_) .w-biz .ab-p em{font-style:normal;font-size:12px;padding:3px 8px;border-radius:99px;background:#EEEDFC;color:#3E3BD6;font-weight:600}
+body[data-dv="c"]:not(#_) .w-biz .ab-line{margin-top:auto;height:34px;width:100%;display:block}
+body[data-dv="c"]:not(#_) .w-biz .ab-f{margin-top:12px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--sink);padding:12px 14px;border-radius:12px;background:#F5F3EE}
+body[data-dv="c"]:not(#_) .w-biz .ab-f::before{content:'✓';display:inline-grid;place-items:center;flex:none;width:20px;height:20px;border-radius:99px;background:#3E3BD6;color:#fff;font-size:12px}
+body[data-dv="c"][data-mode="dark"]:not(#_) .w-biz .ab-f{background:rgba(255,255,255,.06)}
+body[data-dv="c"][data-mode="dark"]:not(#_) .w-biz .ab-p em{background:rgba(144,145,255,.16);color:#C9CAFF}
+body[data-dv="c"][data-mode="dark"]:not(#_) .w-biz .ab-gauge{color:#9091FF}
+body[data-dv="c"][data-mode="dark"]:not(#_) .w-biz .ab-gauge s{background:linear-gradient(90deg,#9091FF 96%,rgba(255,255,255,.14) 0)}
+body[data-dv="c"][data-mode="dark"]:not(#_) .w-biz .ab-c i{color:#A9AAFF}
+@media (max-width:420px){ body[data-dv="c"]:not(#_) .w-biz .ab-g{gap:8px} body[data-dv="c"]:not(#_) .w-biz .ab-c{padding:12px 12px 10px;min-height:0}
+ body[data-dv="c"]:not(#_) .w-biz .ab-c b{font-size:16px} body[data-dv="c"]:not(#_) .w-biz .ab-c p{font-size:13px} }
 /* 시안 표시 */
 .v2badge{position:fixed;left:16px;bottom:16px;z-index:140;background:#171721;color:#fff;font:600 12.5px/1 var(--body,sans-serif);padding:8px 12px;border-radius:999px;opacity:.85}
 body[data-mode="dark"] .v2badge{background:#EEF0FB;color:#171721}
