@@ -11,7 +11,10 @@
   document.addEventListener('click', function(e){
     var t = e.target.closest && e.target.closest('.v2t'); if(!t) return;
     show(t.getAttribute('data-tab'), true);
-    var bar = document.querySelector('.v2tabband'); if(bar && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({block:'start'});
+    // 11/30 동료 피드백: 탭을 누르면 그 내용이 보이도록 화면을 옮긴다(탭 띠가 화면 맨 위에 붙는 자리까지)
+    var bar = document.querySelector('.v2tabband'), pn = document.querySelector('.v2panel:not([hidden])');
+    if(bar && pn){ var y = pn.getBoundingClientRect().top + window.pageYOffset - bar.offsetHeight;
+      if(Math.abs(window.pageYOffset - y) > 4) window.scrollTo({top: y, behavior: 'smooth'}); }
   });
   function fromHash(){ var k = location.hash.slice(1); if(k) show(k, false); }
   fromHash(); window.addEventListener('hashchange', fromHash);
