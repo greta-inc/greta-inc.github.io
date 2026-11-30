@@ -117,6 +117,7 @@ body[data-dv="c"][data-mode="dark"]:not(#_) .vr2 .nm-n.sel rect:first-child{fill
 body[data-dv="c"][data-mode="dark"]:not(#_) .vr2 .nm-n.sel .nm-bt{fill:#5B58F0}
 /* 11/30 회사 소개 첫 화면 오른쪽: ELDO 섹터 분포 대신 '사업 분야' 창(사용자가 A안 선택) */
 body[data-dv="c"]:not(#_) .w-biz .ab-g{display:grid;grid-template-columns:1fr 1fr;gap:12px;border:0;padding:0}
+body[data-dv="c"]:not(#_) .w-biz .ab-g>.ab-c:last-child:nth-child(odd){grid-column:1 / -1}
 body[data-dv="c"]:not(#_) .w-biz .ab-c{border:1px solid var(--rule);border-radius:16px;padding:16px 16px 14px;background:var(--card);display:flex;flex-direction:column;gap:6px;min-height:150px}
 body[data-dv="c"]:not(#_) .w-biz .ab-c b{font:700 19px/1.2 'Space Grotesk',var(--body);letter-spacing:-.01em;color:var(--sink)}
 body[data-dv="c"]:not(#_) .w-biz .ab-c i{font-style:normal;font-size:13px;font-weight:600;color:var(--indigo)}
