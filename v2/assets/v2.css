@@ -184,6 +184,8 @@ body[data-dv="c"]:not(#_) #sc_cta+#sc_f_head .hero{padding-top:40px}
 @media (max-width:760px){ body[data-dv="c"]:not(#_) #sc_cta+#sc_f_head .hero{padding-top:24px} }
 /* 11/30 탭을 바꿀 때 브라우저가 패널 안 요소를 기준으로 스크롤을 옮기지 않게 */
 body[data-dv="c"]:not(#_) .v2panel,body[data-dv="c"]:not(#_) .v2tabband{overflow-anchor:none}
+/* 12/1 사용자: VCR 목차를 누를 때마다 위아래로 흔들림 — 장이 바뀌어 페이지 길이가 변하면 브라우저가 푸터를 기준으로 스크롤을 먼저 옮겼다 → 문서 전체 스크롤 고정 끔 */
+html,body{overflow-anchor:none}
 /* 시안 표시 */
 .v2badge{position:fixed;left:16px;bottom:16px;z-index:140;background:#171721;color:#fff;font:600 12.5px/1 var(--body,sans-serif);padding:8px 12px;border-radius:999px;opacity:.85}
 body[data-mode="dark"] .v2badge{background:#EEF0FB;color:#171721}
