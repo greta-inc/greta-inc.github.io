@@ -54,8 +54,9 @@
   // 11/30 VCR 보고서: '다음 장'·장 바로가기 버튼은 목차 버튼을 대신 누르고(목차 표시가 같이 바뀌게),
   // 장을 바꾼 뒤 목차 줄이 화면 위로 지나가 있으면 탭 띠 바로 아래로 옮긴다. 노드를 누르면 아래 설명 칸이 보이게.
   function vrTop(doc){ var bar = document.querySelector('.v2tabband'), toc = doc && doc.querySelector('.vr-toc'); if(!toc) return;
+    // 12/1 사용자: 목차를 누르면 탭처럼 늘 화면을 옮긴다(전에는 목차 줄이 화면 위쪽 60% 안이면 그대로라 누를 때마다 다르게 보였음)
     var off = bar ? bar.offsetHeight : 0, t = toc.getBoundingClientRect().top;
-    if(t < off || t > window.innerHeight * 0.6) window.scrollTo({top: t + window.pageYOffset - off - 8, behavior: 'smooth'}); }
+    if(Math.abs(t - off - 8) > 4) window.scrollTo({top: t + window.pageYOffset - off - 8, behavior: 'smooth'}); }
   document.addEventListener('click', function(e){
     var n = e.target.closest && e.target.closest('[data-vr-next]');
     if(n){ var doc = n.closest('.vr-doc'), b = doc && doc.querySelector('.vr-toc [data-vr-ch="'+n.getAttribute('data-vr-next')+'"]'); if(b){ b.click(); vrTop(doc); } return; }
