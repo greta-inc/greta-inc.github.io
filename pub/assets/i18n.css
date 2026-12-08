@@ -1,0 +1,8 @@
+/* 12/8 영어·일본어판 (i18n_site.py) */
+html[lang="ja"]{--disp:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;--body:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif}
+html[lang="ja"] body{word-break:normal;word-break:auto-phrase;line-break:strict;overflow-wrap:break-word}
+html[lang="ja"] :is(.w-biz,.infotbl) .nw{white-space:normal}
+html[lang="ja"] .w-biz .ab-c{min-width:0;word-break:normal}
+html[lang="ja"] .infotbl td{word-break:normal}
+html[lang="en"] body{word-break:normal;overflow-wrap:break-word;hyphens:manual}
+html[lang="en"] :is(h1,h2,h3){letter-spacing:-0.02em}

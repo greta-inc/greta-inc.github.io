@@ -22,34 +22,30 @@
   });
   function fromHash(){ var k = location.hash.slice(1); if(k) show(k, false); }
   fromHash(); window.addEventListener('hashchange', fromHash);
-  // 언어: 버튼 하나로 한국어 → English → 日本語 → 한국어
-  // 11/30 사용자: 버튼 글자는 어느 나라 사람이든 언어 버튼임을 알 수 있게 KO · EN · JP
+  // 12/8 영어·일본어판: 언어 버튼은 같은 페이지의 다른 언어판(/en/ · /ja/)으로 이동한다(i18n_site.py가 바꿔 넣음).
+  // 첫 방문: 밖에서 한국어 페이지로 들어오면, 전에 고른 언어(localStorage greta-lang) → 없으면 브라우저 언어(ko 한국어 · ja 일본어 · 그 밖 영어)로 옮긴다.
+  // 영어·일본어 주소로 바로 들어온 경우와 검색 로봇은 옮기지 않는다(로봇이 한국어판을 못 보는 일이 없게).
   var L = ['ko','en','ja'], LB = {ko:'KO', en:'EN', ja:'JP'};
-  var MSG = {en:'The English version is in preparation. · 영어판 준비 중(시안에서는 메뉴만 바뀝니다)', ja:'日本語版は準備中です。 · 일본어판 준비 중(시안에서는 메뉴만 바뀝니다)'};
-  var tt;
-  function toast(s){ var t=document.getElementById('mtoast');
-    if(!t){ t=document.createElement('div'); t.id='mtoast'; t.className='mtoast'; t.setAttribute('role','status'); t.setAttribute('aria-live','polite'); document.body.appendChild(t); }
-    t.textContent=s; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(function(){ t.classList.remove('on'); },3200); }
-  function setLang(lg){
-    document.querySelectorAll('.lgc').forEach(function(b){ b.setAttribute('data-cur', lg); b.textContent = LB[lg]; b.setAttribute('aria-label', 'Language · 언어 · 言語: '+LB[lg]); });
-    document.querySelectorAll('[data-'+lg+']').forEach(function(a){ a.textContent = a.getAttribute('data-'+lg); });
-    document.documentElement.lang = lg;
-  }
-  // 11/30 사용자: 처음 들어오면 기기(브라우저) 언어가 한국어면 한국어, 일본어면 일본어, 그 밖은 영어.
-  // 방문자가 버튼으로 고른 언어는 기억해 두고 다음부터 그것을 쓴다(localStorage greta-lang).
-  function detect(){
+  var HT = document.documentElement, BASE = HT.getAttribute('data-base') || '';
+  var CUR = L.indexOf(HT.lang) >= 0 ? HT.lang : 'ko';
+  function url(lg){ var rest = location.pathname.slice(BASE.length).replace(/^\/(en|ja)(?=\/|$)/, '') || '/';
+    return BASE + (lg === 'ko' ? '' : '/' + lg) + rest + location.hash; }
+  document.querySelectorAll('.lgc').forEach(function(b){ b.setAttribute('data-cur', CUR); b.textContent = LB[CUR]; });
+  (function(){
+    if(CUR !== 'ko' || HT.hasAttribute('data-nolang')) return;
+    var ua = navigator.userAgent || '';
+    if(navigator.webdriver || /bot|crawl|spider|slurp|google|bing|yandex|baidu|naver|yeti|daum|duckduck|facebookexternalhit|slack|kakao|lighthouse|headless|preview/i.test(ua)) return;
+    try{ if(document.referrer && new URL(document.referrer).host === location.host) return; }catch(e){}
     var saved = null; try{ saved = localStorage.getItem('greta-lang'); }catch(e){}
-    if(L.indexOf(saved) >= 0) return saved;
-    var ls = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
-    var p = String(ls[0] || '').toLowerCase();
-    return p.indexOf('ko') === 0 ? 'ko' : p.indexOf('ja') === 0 ? 'ja' : 'en';
-  }
-  var first = detect(); if(first !== 'ko') setLang(first);
+    var lg = L.indexOf(saved) >= 0 ? saved : (function(){ var ls = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+      var p = String(ls[0] || '').toLowerCase(); return p.indexOf('ko') === 0 ? 'ko' : p.indexOf('ja') === 0 ? 'ja' : 'en'; })();
+    if(lg !== 'ko') location.replace(url(lg));
+  })();
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('.lgc'); if(!b) return;
-    var cur = b.getAttribute('data-cur')||'ko', nx = L[(L.indexOf(cur)+1)%3];
-    setLang(nx); try{ localStorage.setItem('greta-lang', nx); }catch(e){}
-    if(MSG[nx]) toast(MSG[nx]);
+    var nx = L[(L.indexOf(CUR) + 1) % 3];
+    try{ localStorage.setItem('greta-lang', nx); }catch(e){}
+    location.href = url(nx);
   });
   // 11/30 VCR 보고서: '다음 장'·장 바로가기 버튼은 목차 버튼을 대신 누르고(목차 표시가 같이 바뀌게),
   // 장을 바꾼 뒤 목차 줄이 화면 위로 지나가 있으면 탭 띠 바로 아래로 옮긴다. 노드를 누르면 아래 설명 칸이 보이게.
