@@ -1,0 +1,299 @@
+:where(h2.hx){font-size:1.17em;margin-block:1em}:where(h3.hx){font-size:1em;margin-block:1.33em}:where(h4.hx){font-size:.83em;margin-block:1.67em}
+/* ===== 개편 시안 v2 (build_v2.py) ===== */
+/* 헤더: 알약 메뉴 → 펼친 글자 메뉴, 지금 페이지 밑줄, 언어 버튼 하나 + 밝게/어둡게 */
+body[data-dv="c"]:not(#_) .site-nav.v2nav{display:flex;align-items:center;gap:28px;flex-wrap:nowrap;padding-top:22px;padding-bottom:22px;position:relative;z-index:20}
+body[data-dv="c"]:not(#_) .site-nav.v2nav .logo{width:138px;height:52px;flex:none}
+body[data-dv="c"]:not(#_) .site-nav.v2nav>ul.mnu{position:static;transform:none;order:0;flex:none;margin:0 0 0 auto;padding:0;gap:34px;
+  background:none;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:visible;justify-content:flex-end}
+body[data-dv="c"]:not(#_) .site-nav.v2nav>ul.mnu>li{padding:0;font-size:16.5px;font-weight:600;letter-spacing:0;white-space:nowrap}
+body[data-dv="c"]:not(#_) .site-nav.v2nav>ul.mnu>li>a{display:block;padding:8px 0;color:var(--sink2)}
+body[data-dv="c"]:not(#_) .site-nav.v2nav>ul.mnu>li>a:hover{color:var(--indigo)}
+body[data-dv="c"]:not(#_) .site-nav.v2nav>ul.mnu>li.on>a{color:var(--indigo);box-shadow:inset 0 -2px 0 var(--indigo)}
+body[data-dv="c"]:not(#_) .site-nav.v2nav .v2r{display:flex;align-items:center;gap:8px;flex:none}
+body[data-dv="c"]:not(#_) .site-nav.v2nav .lgc{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:38px;min-width:0;height:38px;padding:0;margin:0;border-radius:999px;border:1px solid var(--rule);background:var(--card);
+  color:var(--sink);font:600 14px/1 var(--body);cursor:pointer;flex:none}
+/* 11/13 사용자 지적: 언어 버튼(40×38, 투명)과 밝기 버튼(38×38, 휴대폰 34×34)의 크기·바탕이 달랐다 → 같은 원으로 */
+body[data-dv="c"]:not(#_) .site-nav.v2nav .modebtn{box-sizing:border-box;width:38px;height:38px;padding:0;margin:0;flex:none}
+body[data-dv="c"]:not(#_) .site-nav.v2nav .lgc:hover,body[data-dv="c"]:not(#_) .site-nav.v2nav .modebtn:hover{border-color:var(--indigo);color:var(--indigo)}
+body[data-dv="c"]:not(#_) .modebtn .mi-sun svg,body[data-dv="c"]:not(#_) .modebtn .mi-moon svg{display:block;width:17px;height:17px}
+body[data-dv="c"]:not(#_) .modebtn .mi-sun,body[data-dv="c"]:not(#_) .modebtn .mi-moon{line-height:0}
+@media (max-width:480px){body[data-dv="c"]:not(#_) .site-nav.v2nav .lgc,body[data-dv="c"]:not(#_) .site-nav.v2nav .modebtn{width:34px;height:34px}
+ body[data-dv="c"]:not(#_) .site-nav.v2nav .lgc{font-size:13px}
+ body[data-dv="c"]:not(#_) .site-nav.v2nav .v2r .mtg{height:34px}}
+body[data-dv="c"]:not(#_) .site-nav.v2nav .mtg{display:none;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:inherit;font:600 14px/1 var(--body);cursor:pointer}
+@media (max-width:1000px){
+  body[data-dv="c"]:not(#_) .site-nav.v2nav{gap:12px;padding-top:16px;padding-bottom:16px}
+  body[data-dv="c"]:not(#_) .site-nav.v2nav .logo{width:104px;height:40px}
+  body[data-dv="c"]:not(#_) .site-nav.v2nav .v2r{margin-left:auto}
+  body[data-dv="c"]:not(#_) .site-nav.v2nav .mtg{display:inline-block}
+  body[data-dv="c"]:not(#_) .site-nav.v2nav>ul.mnu{display:none;position:absolute;left:0;right:0;top:100%;margin:0;flex-direction:column;gap:0;
+    background:var(--paper);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:6px clamp(20px,4vw,64px) 12px;box-shadow:0 18px 30px -18px rgba(0,0,0,.25)}
+  body[data-dv="c"]:not(#_) .site-nav.v2nav.open>ul.mnu{display:flex}
+  body[data-dv="c"]:not(#_) .site-nav.v2nav>ul.mnu>li>a{padding:13px 0;border-bottom:1px solid var(--rule)}
+  body[data-dv="c"]:not(#_) .site-nav.v2nav>ul.mnu>li:last-child>a{border-bottom:0}
+  body[data-dv="c"]:not(#_) .site-nav.v2nav>ul.mnu>li.on>a{box-shadow:none;color:var(--indigo)}
+}
+/* 페이지 안 탭 */
+body[data-dv="c"]:not(#_) .v2tabband{position:sticky;top:0;z-index:15;background:var(--paper)}
+body[data-dv="c"]:not(#_) .v2tabs{display:flex;gap:30px;border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none}
+body[data-dv="c"]:not(#_) .v2tabs::-webkit-scrollbar{display:none}
+body[data-dv="c"]:not(#_) .v2t{flex:none;background:none;border:0;padding:16px 0 14px;font:600 16.5px/1.2 var(--body);color:var(--smut);cursor:pointer;box-shadow:inset 0 -2px 0 transparent;white-space:nowrap}
+body[data-dv="c"]:not(#_) .v2t:hover{color:var(--indigo)}
+body[data-dv="c"]:not(#_) .v2t.on{color:inherit;box-shadow:inset 0 -2px 0 var(--indigo)}
+body[data-dv="c"]:not(#_) .v2panel[hidden]{display:none}
+@media (max-width:760px){ body[data-dv="c"]:not(#_) .v2tabs{gap:22px} body[data-dv="c"]:not(#_) .v2t{font-size:15px} }
+/* 홈(#sc_nav 안)의 메뉴에도 알약 테두리가 남지 않게 */
+body[data-dv="c"]:not(#_) #sc_nav .site-nav.v2nav>ul.mnu,body[data-dv="c"][data-mode="dark"]:not(#_) #sc_nav .site-nav.v2nav>ul.mnu{border:0;background:none}
+@media (max-width:1000px){ body[data-dv="c"]:not(#_) #sc_nav .site-nav.v2nav>ul.mnu,body[data-dv="c"][data-mode="dark"]:not(#_) #sc_nav .site-nav.v2nav>ul.mnu{background:var(--paper);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)} }
+/* 홈: 제품 창이 빠져 첫 화면을 글 중심으로(가운데) */
+body[data-dv="c"]:not(#_) #sc_hero_c .hc{max-width:none;margin-left:auto;margin-right:auto}
+/* 12/8 주간회의: 홈 첫 화면 가운데 큰 'ELDO 바로가기' 버튼(이 페이지에서는 떠 있는 버튼을 빼고 이 버튼만) */
+body:not(#_) #sc_hero_c .hc-eldo{display:flex;justify-content:center;margin-top:clamp(28px,3.4vw,44px)}
+body:not(#_) #sc_hero_c .eldo-big{display:inline-flex;align-items:center;gap:8px;padding:20px 40px;border-radius:999px;background:#3E3BD6;color:#fff !important;
+  font:600 clamp(18px,1.5vw,21px)/1 var(--body);text-decoration:none;box-shadow:0 12px 30px -12px rgba(62,59,214,.7),0 2px 6px rgba(23,23,33,.12);transition:transform .15s,background .15s}
+body:not(#_) #sc_hero_c .eldo-big b{font-family:"Space Grotesk",var(--body);font-weight:700;letter-spacing:.02em}
+body:not(#_) #sc_hero_c .eldo-big:hover{transform:translateY(-2px);background:#3330C4}
+body:not(#_) #sc_hero_c .eldo-big:focus-visible{outline:3px solid #9091FF;outline-offset:3px}
+body[data-mode="dark"]:not(#_) #sc_hero_c .eldo-big{background:#9091FF;color:#14141C !important}
+body[data-mode="dark"]:not(#_) #sc_hero_c .eldo-big:hover{background:#A3A4FF}
+@media (max-width:760px){ body:not(#_) #sc_hero_c .eldo-big{padding:16px 30px} }
+@media (prefers-reduced-motion:reduce){ body:not(#_) #sc_hero_c .eldo-big{transition:none} body:not(#_) #sc_hero_c .eldo-big:hover{transform:none} }
+/* 메인 섹션 번호 라벨(01 / Solutions …)은 섹션이 흩어져 맞지 않으므로 숨김 */
+body[data-dv="c"]:not(#_) #sc_orgs_c .sec>h1::before,body[data-dv="c"]:not(#_) #sc_orgs_c .sec>h2.hx::before,
+body[data-dv="c"]:not(#_) #sc_competence_c .sec>h1::before,body[data-dv="c"]:not(#_) #sc_competence_c .sec>h2.hx::before{display:none}
+@media (max-width:760px){ .v2badge{display:none} }
+/* 11/25 SynPersona 첫 화면 '생성 조건' 예시 창 */
+body:not(#_) .w-sp .sp-cond{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+body:not(#_) .w-sp .sp-cond>div{border:1px solid var(--rule);border-radius:12px;padding:10px 12px;background:var(--card)}
+body:not(#_) .w-sp .sp-cond em,body:not(#_) .w-sp .sp-vars em{display:block;font-style:normal;font-size:12.5px;color:#5F6072;margin-bottom:3px}
+body:not(#_) .w-sp .sp-cond b{font-size:15px;white-space:nowrap}
+body:not(#_) .w-sp .sp-vars{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+body:not(#_) .w-sp .sp-vars em{width:100%;margin:0}
+body:not(#_) .w-sp .sp-vars span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(62,59,214,.08);color:var(--indigo)}
+body:not(#_) table.sp-t td,body:not(#_) table.sp-t thead th{text-align:left}
+body:not(#_) table.sp-t tbody th{font-family:'Space Grotesk',var(--body);color:#5F6072}
+body:not(#_) .w-sp .sp-note{margin:10px 0 0;font-size:12.5px;color:#5F6072}
+body[data-dv="c"][data-mode="dark"]:not(#_) .w-sp .sp-cond em,body[data-dv="c"][data-mode="dark"]:not(#_) .w-sp .sp-vars em,body[data-dv="c"][data-mode="dark"]:not(#_) .w-sp .sp-note,body[data-dv="c"][data-mode="dark"]:not(#_) table.sp-t tbody th{color:#A9AAB9}
+body[data-dv="c"][data-mode="dark"]:not(#_) .w-sp .sp-vars span{background:rgba(144,145,255,.16)}
+@media (max-width:520px){body:not(#_) .w-sp .sp-cond{grid-template-columns:1.35fr 1fr 1fr;gap:6px} body:not(#_) .w-sp .sp-cond>div{padding:9px 9px} body:not(#_) .w-sp .sp-cond b{font-size:13px} body:not(#_) table.sp-t{font-size:12px} body:not(#_) table.sp-t th,body:not(#_) table.sp-t td{padding:6px 4px}}
+/* SynPersona 개요의 만드는 과정 */
+body[data-dv="c"]:not(#_) .v2steps{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:34px;font-weight:600}
+body[data-dv="c"]:not(#_) .v2steps span{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--rule);border-radius:999px}
+body[data-dv="c"]:not(#_) .v2steps b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--indigo);color:#fff;font-size:12.5px}
+body[data-dv="c"]:not(#_) .v2steps i{font-style:normal;color:var(--smut)}
+/* 11/12 메뉴 구분선(솔루션 | 회사) */
+body[data-dv="c"]:not(#_) .site-nav.v2nav>ul.mnu>li.msep{width:1px;height:22px;align-self:center;background:currentColor;opacity:.28;padding:0}
+@media (max-width:1000px){ body[data-dv="c"]:not(#_) .site-nav.v2nav>ul.mnu>li.msep{width:auto;height:2px;margin:4px 0;opacity:.55} }
+/* 11/12 어두운 영역이 바로 이어지지 않게: 탭 안의 마지막 섹션이 어두우면 아래에 바탕색 여백 */
+body[data-dv="c"]:not(#_) .v2panel:has(> .band:last-child:is(#sc_s_engine,#sc_e_engine,#sc_dt_who,#sc_a_research,#sc_stats_c,#sc_s_quality)){padding-bottom:72px}
+@media (max-width:760px){ body[data-dv="c"]:not(#_) .v2panel:has(> .band:last-child:is(#sc_s_engine,#sc_e_engine,#sc_dt_who,#sc_a_research,#sc_stats_c,#sc_s_quality)){padding-bottom:40px} }
+/* 11/12 문의 페이지: 맨 위 문의 상자가 메뉴에 붙지 않게 위 여백을 아래와 같게(56px, 휴대폰 28px) */
+body[data-dv="c"]:not(#_) #sc_cta .cta{margin-top:56px}
+@media (max-width:760px){ body[data-dv="c"]:not(#_) #sc_cta .cta{margin-top:28px} }
+/* 11/12 솔루션 페이지 FAQ 탭 */
+body[data-dv="c"]:not(#_) .v2faq>h2.hx{margin-bottom:28px}
+body[data-dv="c"]:not(#_) #sc_f_head .hero p a.tlink{text-decoration:underline;text-underline-offset:3px;color:inherit}
+body[data-dv="c"]:not(#_) .v2faq .faqgroup+.faqgroup{margin-top:44px}
+/* 11/30 회사 소개 CEO 인사 탭: 예전 독립 페이지 첫 화면 모양(곡선 바탕·큰 위 여백·58px 제목·아래 200px)을 다른 탭 섹션과 같게
+   (h3로 적으면 hshift_css가 h2:not(.hx).hx로 바꾼다) */
+body[data-dv="c"]:not(#_) #sc_c_msg,body[data-dv="c"][data-mode="dark"]:not(#_) #sc_c_msg{background-image:none}
+body[data-dv="c"]:not(#_) #sc_c_msg .sec.ceo-msg{padding-top:clamp(64px,8vw,120px);padding-bottom:clamp(64px,8vw,120px)}
+body[data-dv="c"]:not(#_) #sc_c_msg .ceo-msg>h2.hx{font-size:clamp(32px,4.4vw,60px);line-height:1.08;margin-bottom:22px}
+/* 11/30 동료 피드백: 페이지 안 탭이 잘 안 보인다 → 밑줄 탭 대신 알약 묶음(고른 탭은 검은 알약), 띠 아래 선으로 본문과 구분 */
+body[data-dv="c"]:not(#_) .v2tabband{padding:12px 0;border-bottom:1px solid var(--rule)}
+body[data-dv="c"]:not(#_) .v2tabs{gap:4px;padding:5px;border:1px solid var(--rule);border-radius:999px;background:var(--card);width:max-content;max-width:100%;box-sizing:border-box}
+body[data-dv="c"]:not(#_) .v2t{padding:10px 18px;border-radius:999px;font-size:16px;color:var(--sink2,#3A3B48);box-shadow:none;transition:background .15s,color .15s}
+body[data-dv="c"]:not(#_) .v2t:hover{color:var(--sink);background:rgba(23,23,33,.06)}
+body[data-dv="c"]:not(#_) .v2t.on{color:#fff;background:#171721;box-shadow:none}
+body[data-dv="c"][data-mode="dark"]:not(#_) .v2t:hover{color:#fff;background:rgba(255,255,255,.08)}
+body[data-dv="c"][data-mode="dark"]:not(#_) .v2t.on{color:#171721;background:#EEF0FB}
+@media (max-width:760px){ body[data-dv="c"]:not(#_) .v2tabband{padding:8px 0} body[data-dv="c"]:not(#_) .v2tabs{gap:2px;padding:4px} body[data-dv="c"]:not(#_) .v2t{padding:8px 13px;font-size:15px} }
+@media (max-width:430px){ body[data-dv="c"]:not(#_) .v2t{padding:8px 11px;letter-spacing:-0.02em} }
+/* 11/30 동료 피드백: 맨 아래 큰 GRETA가 너무 크다 → 약 절반(최대 320px → 150px) */
+body[data-dv="c"]:not(#_) #sc_footer .foot::after{font-size:clamp(64px,10.5vw,150px);margin-top:clamp(32px,4vw,56px)}
+/* 11/30 동료 피드백: VCR 보고서 — 장마다 높이가 내용에 맞게, 창 안 스크롤 없이 */
+body[data-dv="c"]:not(#_) .vr2 .vr-pg{height:auto;max-height:none;overflow:visible}
+/*   왼쪽 목차가 높이를 정하지 않게(짧은 장이 비어 보이던 원인): 부제는 고른 장에만, 줄 간격 좁게 */
+@media (min-width:761px){ body[data-dv="c"]:not(#_) .vr2 .vr-toc{gap:2px;padding:12px 10px} body[data-dv="c"]:not(#_) .vr2 .vr-toc button{padding:7px 10px}
+ body[data-dv="c"]:not(#_) .vr2 .vr-toc button em{display:none} body[data-dv="c"]:not(#_) .vr2 .vr-toc button.on em{display:block} }
+/* 탭 띠 아래 선: var(--rule)이 이 띠에서는 진하게 나와 직접 지정 */
+body[data-dv="c"]:not(#_) .v2tabband{border-bottom-color:rgba(23,23,33,.1)}
+body[data-dv="c"][data-mode="dark"]:not(#_) .v2tabband{border-bottom-color:rgba(255,255,255,.12)}
+/* 11/30 노드 지도: 고른 노드는 남색으로 채워 눈에 띄게(전에는 연한 테두리뿐이라 끝 노드 N8 강조색과 구분이 안 됨) */
+body[data-dv="c"]:not(#_) .vr2 .nm-n.sel rect:first-child{fill:#3E3BD6;stroke:#3E3BD6;stroke-width:1.6}
+body[data-dv="c"]:not(#_) .vr2 .nm-n.sel .nm-t,body[data-dv="c"]:not(#_) .vr2 .nm-n.sel .nm-s{fill:#fff}
+body[data-dv="c"]:not(#_) .vr2 .nm-n.sel rect.nm-b{fill:#fff}
+body[data-dv="c"]:not(#_) .vr2 .nm-n.sel .nm-bt{fill:#3E3BD6}
+body[data-dv="c"][data-mode="dark"]:not(#_) .vr2 .nm-n.sel rect:first-child{fill:#5B58F0;stroke:#9091FF}
+body[data-dv="c"][data-mode="dark"]:not(#_) .vr2 .nm-n.sel .nm-bt{fill:#5B58F0}
+/* 11/30 회사 소개 첫 화면 오른쪽: ELDO 섹터 분포 대신 '사업 분야' 창(사용자가 A안 선택) */
+body[data-dv="c"]:not(#_) .w-biz .ab-g{display:grid;grid-template-columns:1fr 1fr;gap:12px;border:0;padding:0}
+body[data-dv="c"]:not(#_) .w-biz .ab-g>.ab-c:last-child:nth-child(odd){grid-column:1 / -1}
+body[data-dv="c"]:not(#_) .w-biz .ab-c{border:1px solid var(--rule);border-radius:16px;padding:16px 16px 14px;background:var(--card);display:flex;flex-direction:column;gap:6px;min-height:150px}
+body[data-dv="c"]:not(#_) .w-biz .ab-c b{font:700 19px/1.2 'Space Grotesk',var(--body);letter-spacing:-.01em;color:var(--sink)}
+body[data-dv="c"]:not(#_) .w-biz .ab-c i{font-style:normal;font-size:13px;font-weight:600;color:var(--indigo)}
+body[data-dv="c"]:not(#_) .w-biz .ab-c p{margin:0;font-size:13.5px;line-height:1.5;color:var(--sink2,#4A4B5A)}
+body[data-dv="c"]:not(#_) .w-biz .ab-v{margin-top:auto;height:34px;display:flex;align-items:flex-end;gap:4px}
+body[data-dv="c"]:not(#_) .w-biz .ab-v span{flex:1;border-radius:3px 3px 0 0}
+body[data-dv="c"]:not(#_) .w-biz .ab-gauge{display:flex;align-items:center;gap:8px;margin-top:auto;font:700 15px 'Space Grotesk',var(--body);color:var(--indigo)}
+body[data-dv="c"]:not(#_) .w-biz .ab-gauge s{flex:1;height:8px;border-radius:9px;background:linear-gradient(90deg,#3E3BD6 96%,#E4E3EE 0)}
+body[data-dv="c"]:not(#_) .w-biz .ab-p{margin-top:auto;display:flex;gap:5px;flex-wrap:wrap}
+body[data-dv="c"]:not(#_) .w-biz .ab-p em{font-style:normal;font-size:12px;padding:3px 8px;border-radius:99px;background:#EEEDFC;color:#3E3BD6;font-weight:600}
+body[data-dv="c"]:not(#_) .w-biz .ab-line{margin-top:auto;height:34px;width:100%;display:block}
+body[data-dv="c"]:not(#_) .w-biz .ab-f{margin-top:12px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--sink);padding:12px 14px;border-radius:12px;background:#F5F3EE}
+body[data-dv="c"]:not(#_) .w-biz .ab-f::before{content:'✓';display:inline-grid;place-items:center;flex:none;width:20px;height:20px;border-radius:99px;background:#3E3BD6;color:#fff;font-size:12px}
+body[data-dv="c"][data-mode="dark"]:not(#_) .w-biz .ab-f{background:rgba(255,255,255,.06)}
+body[data-dv="c"][data-mode="dark"]:not(#_) .w-biz .ab-p em{background:rgba(144,145,255,.16);color:#C9CAFF}
+body[data-dv="c"][data-mode="dark"]:not(#_) .w-biz .ab-gauge{color:#9091FF}
+body[data-dv="c"][data-mode="dark"]:not(#_) .w-biz .ab-gauge s{background:linear-gradient(90deg,#9091FF 96%,rgba(255,255,255,.14) 0)}
+body[data-dv="c"][data-mode="dark"]:not(#_) .w-biz .ab-c i{color:#A9AAFF}
+@media (max-width:420px){ body[data-dv="c"]:not(#_) .w-biz .ab-g{gap:8px} body[data-dv="c"]:not(#_) .w-biz .ab-c{padding:12px 12px 10px;min-height:0}
+ body[data-dv="c"]:not(#_) .w-biz .ab-c b{font-size:16px} body[data-dv="c"]:not(#_) .w-biz .ab-c p{font-size:13px} }
+/* 11/30 사용자: ELDO 분류 체계만 바탕이 어둡다 — 예전 스크롤형에서 '페이지마다 진남색 섹션 하나'로 넣은 것(ELDO 분류 체계·Synthegra 생성 엔진·데이터 분석 서비스).
+   탭 구조에서는 그 탭만 갑자기 어두워 보여 v2에서는 다른 탭과 같은 바탕으로 되돌린다(색 변수를 부모 값으로) */
+body[data-dv="c"]:not(#_) #sc_s_engine,body[data-dv="c"]:not(#_) #sc_e_engine,body[data-dv="c"]:not(#_) #sc_dt_who,
+body[data-dv="c"][data-mode="dark"]:not(#_) #sc_s_engine,body[data-dv="c"][data-mode="dark"]:not(#_) #sc_e_engine,body[data-dv="c"][data-mode="dark"]:not(#_) #sc_dt_who{
+ --paper:inherit;--paper2:inherit;--paper3:inherit;--sink:inherit;--sink2:inherit;--smut:inherit;--faint:inherit;--rule:inherit;--rule2:inherit;--dash:inherit;--card:inherit;--card2:inherit;--indigo:inherit;--violet:inherit;background:transparent;color:inherit}
+body[data-dv="c"]:not(#_) #sc_s_engine .sec h1,body[data-dv="c"]:not(#_) #sc_e_engine .sec h1,body[data-dv="c"]:not(#_) #sc_dt_who .sec h1,
+body[data-dv="c"]:not(#_) #sc_s_engine .sec h2.hx,body[data-dv="c"]:not(#_) #sc_e_engine .sec h2.hx,body[data-dv="c"]:not(#_) #sc_dt_who .sec h2.hx{color:var(--sink)}
+body[data-dv="c"]:not(#_) .v2panel:has(> .band:last-child:is(#sc_s_engine,#sc_e_engine,#sc_dt_who)){padding-bottom:0}
+/* 11/30 사용자: '함께해 온 기관'에서 기관 이름이 로고와 글자로 두 번 나온다 → 로고 격자(로고 칸 + 아래 연도), 이름은 로고 대체 글·마우스 올림·화면 낭독용으로만.
+   (어두운 화면 로고 칸 회색은 사용자 의견으로 다시 흰색) */
+body[data-dv="c"]:not(#_) .pfield ul:has(> li.rg){display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:18px 14px;padding:0;margin:0}
+body[data-dv="c"]:not(#_) li.rli.rg{display:flex;flex-direction:column;gap:8px;margin:0;list-style:none}
+/* 11/30 사용자: 묶음(정부·공공기관 → 금융·보험 → 기업·대학) 사이가 좁다 → 다음 묶음 제목 위 간격을 넓힘 */
+/*   (위 묶음의 아래 여백 26px와 겹쳐 합쳐지므로 실제 간격 = 이 값) 26 → 56px, 휴대폰 40px */
+body[data-dv="c"]:not(#_) .pfield:has(li.rg)+.pfield:has(li.rg){margin-top:56px}
+@media (max-width:760px){ body[data-dv="c"]:not(#_) .pfield:has(li.rg)+.pfield:has(li.rg){margin-top:40px} }
+body[data-dv="c"]:not(#_) li.rli.rg .rl{height:76px;padding:0 16px;width:100%;box-sizing:border-box}
+body[data-dv="c"]:not(#_) li.rli.rg .rl img{width:100%;max-width:140px;height:38px;max-height:none;object-fit:contain}
+body[data-dv="c"]:not(#_) li.rli.rg .rg-y{font-size:14px;line-height:1.3;color:var(--smut);text-align:center;font-family:var(--latin)}
+body[data-dv="c"]:not(#_) .v2sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (max-width:760px){ body[data-dv="c"]:not(#_) .pfield ul:has(> li.rg){grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+ body[data-dv="c"]:not(#_) li.rli.rg .rl{height:60px;padding:0 10px} body[data-dv="c"]:not(#_) li.rli.rg .rl img{max-width:112px;height:30px}
+ body[data-dv="c"]:not(#_) li.rli.rg .rg-y{font-size:13.5px} }
+/* 11/30 사용자: 탭 버튼과 그 아래 첫 제목 사이가 너무 넓다(모든 탭 115px, 휴대폰 64px) → 탭 안 첫 섹션 위 여백만 48px(휴대폰 32px) */
+body[data-dv="c"]:not(#_) .v2panel>.band:first-child .sec,body[data-dv="c"]:not(#_) .v2panel>#sc_c_msg .sec.ceo-msg{padding-top:48px}
+@media (max-width:760px){ body[data-dv="c"]:not(#_) .v2panel>.band:first-child .sec,body[data-dv="c"]:not(#_) .v2panel>#sc_c_msg .sec.ceo-msg{padding-top:32px} }
+/* 11/30 사용자: 문의 페이지 맨 위 '도입·협업 문의' 상자가 다른 페이지에서는 맨 아래에 오는 모양이라 페이지가 끝난 것처럼 보인다 → 크기를 줄임.
+   진남색 띠를 페이지 바탕으로, 상자는 2단(왼쪽 제목·설명 / 오른쪽 메일·버튼·전화) 낮은 상자로. 1440에서 708 → 약 270px. 휴대폰은 1단 */
+body[data-dv="c"]:not(#_) #sc_cta,body[data-dv="c"][data-mode="dark"]:not(#_) #sc_cta{background:transparent}
+body[data-dv="c"]:not(#_) #sc_cta .cta{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:48px;align-items:center;text-align:left;padding:44px 56px;margin-top:40px}
+body[data-dv="c"]:not(#_) #sc_cta .cta>.ct-k{grid-column:1;grid-row:1}
+body[data-dv="c"]:not(#_) #sc_cta .cta>h2.hx{grid-column:1;grid-row:2;font-size:clamp(30px,3.2vw,44px);margin:6px 0 10px}
+body[data-dv="c"]:not(#_) #sc_cta .cta>p:not(.ct-sub){grid-column:1;grid-row:3;margin:0}
+body[data-dv="c"]:not(#_) #sc_cta .cta>.ct-mail{grid-column:2;grid-row:1 / 3;align-self:end;font-size:clamp(22px,2.1vw,30px);margin:0 0 14px;text-align:right}
+body[data-dv="c"]:not(#_) #sc_cta .cta>.acts{grid-column:2;grid-row:3;justify-content:flex-end;margin:0}
+body[data-dv="c"]:not(#_) #sc_cta .cta>.ct-sub{grid-column:1 / -1;grid-row:4;margin:18px 0 0;font-size:14.5px}
+@media (max-width:760px){ body[data-dv="c"]:not(#_) #sc_cta .cta{grid-template-columns:1fr;padding:30px 22px;margin-top:20px}
+ body[data-dv="c"]:not(#_) #sc_cta .cta>*{grid-column:1 !important;grid-row:auto !important;text-align:left}
+ body[data-dv="c"]:not(#_) #sc_cta .cta>h2.hx{font-size:28px}
+ body[data-dv="c"]:not(#_) #sc_cta .cta>.ct-mail{font-size:20px;margin:16px 0 12px;align-self:start;text-align:left}
+ body[data-dv="c"]:not(#_) #sc_cta .cta>.acts{justify-content:flex-start} }
+/*   문의 상자 아래 FAQ 머리(첫 화면 모양 104px 위 여백)도 줄여 바로 이어지게 */
+body[data-dv="c"]:not(#_) #sc_cta+#sc_f_head .hero{padding-top:40px}
+@media (max-width:760px){ body[data-dv="c"]:not(#_) #sc_cta+#sc_f_head .hero{padding-top:24px} }
+/* 11/30 탭을 바꿀 때 브라우저가 패널 안 요소를 기준으로 스크롤을 옮기지 않게 */
+body[data-dv="c"]:not(#_) .v2panel,body[data-dv="c"]:not(#_) .v2tabband{overflow-anchor:none}
+/* 12/1 사용자: VCR 목차를 누를 때마다 위아래로 흔들림 — 장이 바뀌어 페이지 길이가 변하면 브라우저가 푸터를 기준으로 스크롤을 먼저 옮겼다 → 문서 전체 스크롤 고정 끔 */
+html,body{overflow-anchor:none}
+/* 시안 표시 */
+.v2badge{position:fixed;left:16px;bottom:16px;z-index:140;background:#171721;color:#fff;font:600 12.5px/1 var(--body,sans-serif);padding:8px 12px;border-radius:999px;opacity:.85}
+body[data-mode="dark"] .v2badge{background:#EEF0FB;color:#171721}
+
+/* 11/13 SynPersona 품질 평가 · 이변량 비교(상관계수) 창 */
+body:not(#_) .cor-hv{margin-top:34px}
+body:not(#_) .cor{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:30px;align-items:start}
+body:not(#_) table.cor-t{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;font-variant-numeric:tabular-nums}
+body:not(#_) table.cor-t thead th{font-size:12.5px;font-weight:500;color:#5F6072;text-align:center;padding:0 2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body:not(#_) table.cor-t tbody th{font-size:12.5px;font-weight:500;color:#55566A;text-align:left;white-space:nowrap;width:76px;padding-right:4px}
+body:not(#_) table.cor-t td{text-align:center;border-radius:8px;padding:7px 2px;line-height:1.25}
+body:not(#_) table.cor-t td b{display:block;font-size:13.5px;font-weight:600;color:#171721}
+body:not(#_) table.cor-t td span{display:block;font-size:12.5px;color:#3E3BD6}
+body:not(#_) table.cor-t td.ok{background:#E3F3EA}
+body:not(#_) table.cor-t td.mid{background:#FCEFD9}
+body:not(#_) table.cor-t td.nil{background:transparent}
+body:not(#_) .cor-lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:12.5px;color:#5F6072}
+body:not(#_) .cor-lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+body:not(#_) .cor-lg i.ok{background:#E3F3EA;border:1px solid #9CD3B5}
+body:not(#_) .cor-lg i.mid{background:#FCEFD9;border:1px solid #E8C48A}
+body:not(#_) .cor-big{font-family:'Space Grotesk',var(--body);font-size:46px;font-weight:600;line-height:1;letter-spacing:-.02em;margin-top:6px}
+body:not(#_) .cor-k{font-size:13px;color:#5F6072;margin:6px 0 10px}
+body:not(#_) .cor-sum ul{margin:14px 0 0;padding:0;list-style:none;font-size:13.5px;line-height:1.55;color:#3A3B4A}
+body:not(#_) .cor-sum li{padding:7px 0;border-top:1px solid #EFEDE8}
+body[data-dv="c"][data-mode="dark"]:not(#_) table.cor-t thead th,body[data-dv="c"][data-mode="dark"]:not(#_) .cor-lg,body[data-dv="c"][data-mode="dark"]:not(#_) .cor-k{color:#A9AAB9}
+body[data-dv="c"][data-mode="dark"]:not(#_) table.cor-t tbody th{color:#B8B9C8}
+body[data-dv="c"][data-mode="dark"]:not(#_) table.cor-t td b{color:#F2F2F6}
+body[data-dv="c"][data-mode="dark"]:not(#_) table.cor-t td span{color:#B9B9FF}
+body[data-dv="c"][data-mode="dark"]:not(#_) table.cor-t td.ok{background:rgba(17,115,74,.28)}
+body[data-dv="c"][data-mode="dark"]:not(#_) table.cor-t td.mid{background:rgba(214,140,30,.28)}
+body[data-dv="c"][data-mode="dark"]:not(#_) .cor-lg i.ok{background:rgba(17,115,74,.4);border-color:rgba(127,224,181,.5)}
+body[data-dv="c"][data-mode="dark"]:not(#_) .cor-lg i.mid{background:rgba(214,140,30,.4);border-color:rgba(240,190,110,.5)}
+body[data-dv="c"][data-mode="dark"]:not(#_) .cor-big{color:#F2F2F6}
+body[data-dv="c"][data-mode="dark"]:not(#_) .cor-sum ul{color:#D4D4E0}
+body[data-dv="c"][data-mode="dark"]:not(#_) .cor-sum li{border-top-color:rgba(255,255,255,.08)}
+/* 단변량 · 이변량을 창 위 메뉴로 바꿔 보기(radio + CSS) */
+body:not(#_) .qt-r{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+body:not(#_) .w-qt .win-nav label.qt-t{padding:5px 10px;border-radius:8px;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+body:not(#_) .w-qt .win-nav label.qt-t:hover{color:#171721}
+body:not(#_) #qtab1:checked~.hv .qt-t1,body:not(#_) #qtab2:checked~.hv .qt-t2{background:#fff;color:#171721;font-weight:600;box-shadow:0 1px 2px rgba(23,23,33,.1),0 0 0 1px rgba(23,23,33,.05)}
+body:not(#_) #qtab1:focus-visible~.hv .qt-t1,body:not(#_) #qtab2:focus-visible~.hv .qt-t2{outline:2px solid var(--indigo);outline-offset:1px}
+body[data-dv="c"][data-mode="dark"]:not(#_) .w-qt .win-nav label.qt-t:hover{color:#fff}
+body[data-dv="c"][data-mode="dark"]:not(#_) #qtab1:checked~.hv .qt-t1,body[data-dv="c"][data-mode="dark"]:not(#_) #qtab2:checked~.hv .qt-t2{background:rgba(255,255,255,.1);color:#fff;box-shadow:none}
+body:not(#_) .qt-ps{display:grid}
+body:not(#_) .qt-p{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .2s}
+body:not(#_) #qtab1:checked~.hv .qt-p1,body:not(#_) #qtab2:checked~.hv .qt-p2{visibility:visible;opacity:1}
+body:not(#_) #qtab1:checked~.hv .qt-pl2,body:not(#_) #qtab2:checked~.hv .qt-pl1,body:not(#_) #qtab1:checked~.qt-c2,body:not(#_) #qtab2:checked~.qt-c1{display:none}
+@media (max-width:900px){body:not(#_) .cor{grid-template-columns:1fr;gap:22px}}
+@media (max-width:520px){
+ body:not(#_) table.cor-t{border-spacing:2px}
+ body:not(#_) table.cor-t thead th,body:not(#_) table.cor-t tbody th{font-size:11px}
+ body:not(#_) table.cor-t tbody th{width:52px;white-space:normal;word-break:keep-all;line-height:1.2}
+ body:not(#_) table.cor-t thead th{white-space:normal;word-break:keep-all;line-height:1.2;vertical-align:bottom}
+ body:not(#_) table.cor-t td{padding:5px 0;border-radius:6px}
+ body:not(#_) table.cor-t td b{font-size:11.5px}
+ body:not(#_) table.cor-t td span{font-size:11px}
+ body:not(#_) .cor-big{font-size:40px}
+}
+
+/* 11/30 VCR 보고서 배치: 목차를 위 가로 알약 줄로, 본문은 창 폭 전체 */
+@media (min-width:761px){
+ body[data-dv="c"]:not(#_) .vr2 .vr-doc.on{display:block}
+ body[data-dv="c"]:not(#_) .vr2 .vr-toc{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px;padding:12px 18px;border-right:0;border-bottom:1px solid rgba(23,23,33,.08)}
+ body[data-dv="c"]:not(#_) .vr2 .vr-toc-h{padding:0 10px 0 4px}
+ body[data-dv="c"]:not(#_) .vr2 .vr-toc button{display:inline-flex;align-items:baseline;gap:6px;width:auto;padding:8px 14px;border-radius:999px}
+ body[data-dv="c"]:not(#_) .vr2 .vr-toc button em,body[data-dv="c"]:not(#_) .vr2 .vr-toc button.on em{display:none}
+ body[data-dv="c"]:not(#_) .vr2 .vr-pg{padding:26px 34px 30px}
+ /* 노드 지도: 예전 목차 옆 배치 때의 최대 600px 제한을 풀어 본문 폭 전체로(1440에서 약 1,230px) */
+ body[data-dv="c"]:not(#_) .vr2 svg.nm{max-width:1180px;width:100%;margin:0 auto}
+}
+body[data-dv="c"][data-mode="dark"]:not(#_) .vr2 .vr-toc{border-bottom-color:rgba(255,255,255,.08)}
+body[data-dv="c"]:not(#_) .vr2 .vr-ov{margin-top:22px;display:grid;gap:10px}
+body[data-dv="c"]:not(#_) .vr2 .vr-ov-h{font-size:13.5px;font-weight:700;color:#5F6072;margin-top:8px}
+body[data-dv="c"]:not(#_) .vr2 .vr-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+body[data-dv="c"]:not(#_) .vr2 .vr-flow span{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid rgba(62,59,214,.35);border-radius:10px;background:#fff;font-size:14.5px;font-weight:600;color:#171721}
+body[data-dv="c"]:not(#_) .vr2 .vr-flow span b{font:700 12px/1 var(--latin);color:#fff;background:#3E3BD6;border-radius:5px;padding:3px 6px}
+body[data-dv="c"]:not(#_) .vr2 .vr-flow span.rc{border-style:dashed}
+body[data-dv="c"]:not(#_) .vr2 .vr-flow i{font-style:normal;color:#8A8B9C}
+body[data-dv="c"]:not(#_) .vr2 .vr-axes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+body[data-dv="c"]:not(#_) .vr2 .vr-axes span{padding:14px 16px;border-radius:12px;background:rgba(62,59,214,.06);font-size:15.5px;font-weight:700;color:#2A2B38}
+body[data-dv="c"]:not(#_) .vr2 .vr-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+body[data-dv="c"]:not(#_) .vr2 .vr-go{all:unset;box-sizing:border-box;cursor:pointer;font-family:var(--body)}
+body[data-dv="c"]:not(#_) .vr2 .vr-cards .vr-go{display:flex;flex-direction:column;gap:4px;padding:14px 14px 16px;border:1px solid rgba(23,23,33,.1);border-radius:12px;background:#fff;transition:border-color .15s,box-shadow .15s}
+body[data-dv="c"]:not(#_) .vr2 .vr-cards .vr-go b{font:700 13px var(--latin);color:#3E3BD6}
+body[data-dv="c"]:not(#_) .vr2 .vr-cards .vr-go span{font-size:15px;font-weight:700;color:#171721;line-height:1.35}
+body[data-dv="c"]:not(#_) .vr2 .vr-cards .vr-go em{font-style:normal;font-size:13px;color:#5F6072;line-height:1.45}
+body[data-dv="c"]:not(#_) .vr2 .vr-cards .vr-go:hover{border-color:#3E3BD6;box-shadow:0 2px 10px rgba(62,59,214,.12)}
+body[data-dv="c"]:not(#_) .vr2 .vr-next{display:flex;justify-content:flex-end;margin-top:22px;padding-top:16px;border-top:1px solid rgba(23,23,33,.08)}
+body[data-dv="c"]:not(#_) .vr2 .vr-next .vr-go{padding:10px 16px;border-radius:999px;border:1px solid #171721;font-size:14.5px;font-weight:600;color:#171721}
+body[data-dv="c"]:not(#_) .vr2 .vr-next .vr-go b{font-family:var(--latin);color:#3E3BD6;margin:0 2px}
+body[data-dv="c"]:not(#_) .vr2 .vr-next .vr-go:hover{background:#171721;color:#fff}
+body[data-dv="c"]:not(#_) .vr2 .vr-go:focus-visible{outline:2px solid #3E3BD6;outline-offset:2px}
+body[data-dv="c"][data-mode="dark"]:not(#_) .vr2 .vr-flow span,body[data-dv="c"][data-mode="dark"]:not(#_) .vr2 .vr-cards .vr-go{background:#363747;color:#EDEDF3;border-color:rgba(144,145,255,.35)}
+body[data-dv="c"][data-mode="dark"]:not(#_) .vr2 .vr-cards .vr-go span{color:#EDEDF3}
+body[data-dv="c"][data-mode="dark"]:not(#_) .vr2 .vr-cards .vr-go em,body[data-dv="c"][data-mode="dark"]:not(#_) .vr2 .vr-ov-h{color:#A9AAB9}
+body[data-dv="c"][data-mode="dark"]:not(#_) .vr2 .vr-axes span{background:rgba(144,145,255,.12);color:#EDEDF3}
+body[data-dv="c"][data-mode="dark"]:not(#_) .vr2 .vr-next{border-top-color:rgba(255,255,255,.08)}
+body[data-dv="c"][data-mode="dark"]:not(#_) .vr2 .vr-next .vr-go{border-color:#EDEDF3;color:#EDEDF3}
+body[data-dv="c"][data-mode="dark"]:not(#_) .vr2 .vr-next .vr-go:hover{background:#EDEDF3;color:#171721}
+@media (max-width:900px){ body[data-dv="c"]:not(#_) .vr2 .vr-cards{grid-template-columns:repeat(2,minmax(0,1fr))} body[data-dv="c"]:not(#_) .vr2 .vr-axes{grid-template-columns:repeat(2,minmax(0,1fr))} }

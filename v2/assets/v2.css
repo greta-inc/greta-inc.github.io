@@ -47,6 +47,17 @@ body[data-dv="c"]:not(#_) #sc_nav .site-nav.v2nav>ul.mnu,body[data-dv="c"][data-
 @media (max-width:1000px){ body[data-dv="c"]:not(#_) #sc_nav .site-nav.v2nav>ul.mnu,body[data-dv="c"][data-mode="dark"]:not(#_) #sc_nav .site-nav.v2nav>ul.mnu{background:var(--paper);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)} }
 /* 홈: 제품 창이 빠져 첫 화면을 글 중심으로(가운데) */
 body[data-dv="c"]:not(#_) #sc_hero_c .hc{max-width:none;margin-left:auto;margin-right:auto}
+/* 12/8 주간회의: 홈 첫 화면 가운데 큰 'ELDO 바로가기' 버튼(이 페이지에서는 떠 있는 버튼을 빼고 이 버튼만) */
+body:not(#_) #sc_hero_c .hc-eldo{display:flex;justify-content:center;margin-top:clamp(28px,3.4vw,44px)}
+body:not(#_) #sc_hero_c .eldo-big{display:inline-flex;align-items:center;gap:8px;padding:20px 40px;border-radius:999px;background:#3E3BD6;color:#fff !important;
+  font:600 clamp(18px,1.5vw,21px)/1 var(--body);text-decoration:none;box-shadow:0 12px 30px -12px rgba(62,59,214,.7),0 2px 6px rgba(23,23,33,.12);transition:transform .15s,background .15s}
+body:not(#_) #sc_hero_c .eldo-big b{font-family:"Space Grotesk",var(--body);font-weight:700;letter-spacing:.02em}
+body:not(#_) #sc_hero_c .eldo-big:hover{transform:translateY(-2px);background:#3330C4}
+body:not(#_) #sc_hero_c .eldo-big:focus-visible{outline:3px solid #9091FF;outline-offset:3px}
+body[data-mode="dark"]:not(#_) #sc_hero_c .eldo-big{background:#9091FF;color:#14141C !important}
+body[data-mode="dark"]:not(#_) #sc_hero_c .eldo-big:hover{background:#A3A4FF}
+@media (max-width:760px){ body:not(#_) #sc_hero_c .eldo-big{padding:16px 30px} }
+@media (prefers-reduced-motion:reduce){ body:not(#_) #sc_hero_c .eldo-big{transition:none} body:not(#_) #sc_hero_c .eldo-big:hover{transform:none} }
 /* 메인 섹션 번호 라벨(01 / Solutions …)은 섹션이 흩어져 맞지 않으므로 숨김 */
 body[data-dv="c"]:not(#_) #sc_orgs_c .sec>h1::before,body[data-dv="c"]:not(#_) #sc_orgs_c .sec>h2.hx::before,
 body[data-dv="c"]:not(#_) #sc_competence_c .sec>h1::before,body[data-dv="c"]:not(#_) #sc_competence_c .sec>h2.hx::before{display:none}
