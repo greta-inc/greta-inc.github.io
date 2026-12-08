@@ -69,5 +69,5 @@
     if(m){ var o = !nav.classList.contains('open'); nav.classList.toggle('open', o); m.setAttribute('aria-expanded', o?'true':'false'); return; }
     if(nav.classList.contains('open') && !e.target.closest('.v2nav')){ nav.classList.remove('open'); var mm=nav.querySelector('.mtg'); if(mm) mm.setAttribute('aria-expanded','false'); }
   });
-  var bd = document.createElement('div'); bd.className='v2badge'; bd.textContent='공개판 미리보기 · 확정 전'; document.body.appendChild(bd);
+  var bd = document.createElement('div'); bd.className='v2badge'; bd.textContent=({en:'Public preview · not final',ja:'公開版プレビュー · 確定前'})[document.documentElement.lang]||'공개판 미리보기 · 확정 전'; document.body.appendChild(bd);
 })();
