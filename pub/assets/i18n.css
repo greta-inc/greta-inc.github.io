@@ -11,3 +11,4 @@ html[lang="en"] :is(h1,h2,h3){letter-spacing:-0.02em}
 .ntt .ntt-main{display:block}
 .nrow .ntt{min-width:0}
 .nout .nlang{display:block;margin-top:2px;font-size:.85em;font-weight:400;color:var(--smut)}
+@media(min-width:820px){.nrow .nout{text-align:right}}
