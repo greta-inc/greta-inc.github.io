@@ -297,3 +297,12 @@ body[data-dv="c"][data-mode="dark"]:not(#_) .vr2 .vr-next{border-top-color:rgba(
 body[data-dv="c"][data-mode="dark"]:not(#_) .vr2 .vr-next .vr-go{border-color:#EDEDF3;color:#EDEDF3}
 body[data-dv="c"][data-mode="dark"]:not(#_) .vr2 .vr-next .vr-go:hover{background:#EDEDF3;color:#171721}
 @media (max-width:900px){ body[data-dv="c"]:not(#_) .vr2 .vr-cards{grid-template-columns:repeat(2,minmax(0,1fr))} body[data-dv="c"]:not(#_) .vr2 .vr-axes{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+/* 12/9 ELDO '자체 분류가 필요한 이유'(분류 체계 탭 맨 위) */
+body[data-dv="c"]:not(#_) #sc_e_why .ucase .k{color:var(--indigo);font-weight:700}
+body[data-dv="c"]:not(#_) #sc_e_why .ucase h3.hx{margin-top:8px}
+body[data-dv="c"]:not(#_) #sc_e_why .ucase p{margin-top:10px;line-height:1.7}
+body[data-dv="c"]:not(#_) #sc_e_why .ucase p b{display:block;margin-top:10px}
+body[data-dv="c"]:not(#_) #sc_e_why .ewhy-end{margin:36px 0 0;padding:20px 24px;border-left:3px solid var(--indigo);background:var(--card);border-radius:14px;font-size:18px;line-height:1.6}
+body[data-dv="c"]:not(#_) .v2panel > #sc_e_why + #sc_e_engine .sec{padding-top:0}
+@media (max-width:760px){ body[data-dv="c"]:not(#_) #sc_e_why .ewhy-end{font-size:16px;padding:16px 18px;margin-top:28px} }
